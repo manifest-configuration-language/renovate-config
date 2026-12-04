@@ -21,15 +21,23 @@
     {
       "customType": "regex",
       "managerFilePatterns": [
-        "/.+/"
+        "/^\\.github\\/workflows\\/.*\\.ya?ml$/"
       ],
-      "matchStringsStrategy": "any",
       "matchStrings": [
-        "https:\\/\\/github\\.com\\/(?<depName>.*?)\\/releases\\/download\\/(?<currentValue>[^\\/]+)\\/.*\\s*",
-        "https:\\/\\/raw\\.githubusercontent\\.com\\/(?<depName>.*?)\\/refs\\/tags\\/(?<currentValue>[^\\/]+)\\/.*\\s*",
-        "https:\\/\\/raw\\.githubusercontent\\.com\\/(?<depName>[^/]+\\/[^/]+?)\\/(?<currentValue>[^\\/]+?)\\/.*\\s*"
+        "-f\\s+https:\\/\\/raw\\.githubusercontent\\.com\\/(?<depName>[A-Za-z0-9-]+\\/[A-Za-z0-9_.-]+)\\/refs\\/tags\\/(?<currentValue>v?\\d+\\.\\d+\\.\\d+(?:-[\\w.-]+)?(?:\\+[\\w.-]+)?)\\/",
+        "-f\\s+https:\\/\\/raw\\.githubusercontent\\.com\\/(?<depName>[A-Za-z0-9-]+\\/[A-Za-z0-9_.-]+)\\/(?<currentValue>v?\\d+\\.\\d+\\.\\d+(?:-[\\w.-]+)?(?:\\+[\\w.-]+)?)\\/"
       ],
       "datasourceTemplate": "github-tags"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github\\/workflows\\/.*\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "-f\\s+https:\\/\\/github\\.com\\/(?<depName>[A-Za-z0-9-]+\\/[A-Za-z0-9_.-]+)\\/releases\\/download\\/(?<currentValue>v?\\d+\\.\\d+\\.\\d+(?:-[\\w.-]+)?(?:\\+[\\w.-]+)?)\\/"
+      ],
+      "datasourceTemplate": "github-releases"
     }
   ]
 }
