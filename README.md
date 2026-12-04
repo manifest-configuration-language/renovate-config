@@ -4,7 +4,7 @@ A [shareable config preset for Renovate](https://docs.renovatebot.com/config-pre
 
 ```json
 {
-  "extends": ["github>walnuts1018/renovate-config"]
+  "extends": ["github>manifest-configuration-language/renovate-config"]
 }
 ```
 

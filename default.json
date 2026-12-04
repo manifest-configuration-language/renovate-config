@@ -5,17 +5,17 @@
     "github>aquaproj/aqua-renovate-config#2.7.5",
     ":separateMultipleMajorReleases",
     ":timezone(Asia/Tokyo)",
-    "github>walnuts1018/renovate-config:assign",
-    "github>walnuts1018/renovate-config:automerge",
-    "github>walnuts1018/renovate-config:docker",
-    "github>walnuts1018/renovate-config:GitHubActions",
-    "github>walnuts1018/renovate-config:golang",
-    "github>walnuts1018/renovate-config:helm",
-    "github>walnuts1018/renovate-config:node",
-    "github>walnuts1018/renovate-config:npm",
-    "github>walnuts1018/renovate-config:reviewers",
-    "github>walnuts1018/renovate-config:rust",
-    "github>walnuts1018/renovate-config:vulnerabilityAlerts"
+    "github>manifest-configuration-language/renovate-config:assign",
+    "github>manifest-configuration-language/renovate-config:automerge",
+    "github>manifest-configuration-language/renovate-config:docker",
+    "github>manifest-configuration-language/renovate-config:GitHubActions",
+    "github>manifest-configuration-language/renovate-config:golang",
+    "github>manifest-configuration-language/renovate-config:helm",
+    "github>manifest-configuration-language/renovate-config:node",
+    "github>manifest-configuration-language/renovate-config:npm",
+    "github>manifest-configuration-language/renovate-config:reviewers",
+    "github>manifest-configuration-language/renovate-config:rust",
+    "github>manifest-configuration-language/renovate-config:vulnerabilityAlerts"
   ],
   "labels": [
     "renovate"
