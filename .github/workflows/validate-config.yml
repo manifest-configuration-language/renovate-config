@@ -25,3 +25,5 @@ jobs:
 
       - name: Validate
         run: mise run lint:renovate
+      - name: Test MCL dependency extraction
+        run: node --test test/*.test.mjs
