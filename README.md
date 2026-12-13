@@ -35,9 +35,19 @@ let chart =
   version: "2.12.0"
 ```
 
+For a fixed OCI chart use adjacent top-level bindings, with or without a
+blank line. Pass `chart` to `helm.render` and `chartVersion` to the `version`
+field of its options. No annotation or duplicate registry is needed:
+
+```mcl
+let chart = "oci://ghcr.io/example/charts/agent"
+
+let chartVersion = "1.2.3"
+```
+
 The preset also tracks literal Docker tags and optional SHA-256 digests in
-`image`, `modelImage`, `reference` and `let …Image` bindings. For OCI chart
-versions or manifests not expressible as a repository map, place the
+`image`, `modelImage`, `reference` and `let …Image` bindings. For other
+version bindings that do not follow the patterns above, put the
 annotation immediately above the version binding:
 
 ```mcl
