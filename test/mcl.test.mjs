@@ -42,6 +42,24 @@ let nonAdjacent =
   assert.deepEqual(matches("helmfile.yaml", source), []);
 });
 
+test("OCI chart and version bindings stay adjacent, including the formatter's blank line", () => {
+  for (const gap of ["\n", "\r\n\r\n"]) {
+    const input = 'let chart = "oci://ghcr.io/example/charts/worker"' + gap + 'let chartVersion = "0.15.0"\n';
+    assert.deepEqual(matches("apps/worker/main.mcl", input), [
+      { datasource: "docker", depName: "ghcr.io/example/charts/worker", currentValue: "0.15.0" },
+    ]);
+  }
+  const ignored = `# let chart = "oci://ghcr.io/example/comment"
+let chartVersion = "0.1.1"
+let chart = "oci://ghcr.io/example/other"
+let values =
+  version: "2.2.2"
+let chartVersion = "1.0.0"
+let chart = "oci://ghcr.io/example/computed"
+let chartVersion = "1.0.0" + suffix`;
+  assert.deepEqual(matches("apps/worker/main.mcl", ignored), []);
+});
+
 test("Docker captures tag and digest once, not comments, YAML or computed names", () => {
   const digest = "sha256:" + "ab".repeat(32);
   const source = `    image: "registry.example:5000/app/server:v1@${digest}"
