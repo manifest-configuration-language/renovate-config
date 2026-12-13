@@ -4,6 +4,18 @@ jactionlint = "2.4.0"
 pinact = "5.0.2"
 "npm:renovate" = { version = "44.198.3", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"] }
 
+[tools."github:manifest-configuration-language/mcl"]
+version = "0.7.0"
+rename_exe = "mcl"
+
+[tools."github:manifest-configuration-language/mcl".platforms]
+linux-x64 = { asset_pattern = "mcl_{{ version }}_linux_amd64.tar.gz" }
+linux-arm64 = { asset_pattern = "mcl_{{ version }}_linux_arm64.tar.gz" }
+macos-x64 = { asset_pattern = "mcl_{{ version }}_darwin_amd64.tar.gz" }
+macos-arm64 = { asset_pattern = "mcl_{{ version }}_darwin_arm64.tar.gz" }
+windows-x64 = { asset_pattern = "mcl_{{ version }}_windows_amd64.zip", rename_exe = "mcl.exe" }
+windows-arm64 = { asset_pattern = "mcl_{{ version }}_windows_arm64.zip", rename_exe = "mcl.exe" }
+
 [tasks."lint:gha"]
 run = "jactionlint && pinact run --check --verify-comment"
 

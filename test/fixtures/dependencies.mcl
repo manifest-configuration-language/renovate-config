@@ -1,0 +1,18 @@
+let helmChart =
+  repository: "https://charts.example.org"
+  chart: "api"
+  version: "1.4.1"
+
+let chart = "oci://ghcr.io/example/charts/worker"
+
+let chartVersion = "0.15.0"
+
+# renovate: datasource=github-releases depName=example/agent
+let agentVersion = "3.2.1"
+
+let registry = "ghcr.io/example"
+
+let values =
+  server:
+    image: "ghcr.io/example/server:2.4.0"
+  image: registry + "/computed:1.0"

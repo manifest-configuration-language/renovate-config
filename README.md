@@ -14,6 +14,7 @@ A [shareable config preset for Renovate](https://docs.renovatebot.com/config-pre
 mise install
 mise run lint:renovate
 mise run lint:gha
+node --test test/*.test.mjs
 ```
 
 ## MCL dependencies only
@@ -56,12 +57,18 @@ let agentVersion = "1.2.3"
 ```
 
 Direct `source` URLs in `mcl.toml` support raw GitHub tags, prefixed chart
-tags, GitHub release assets and Elastic ECK CRDs. A self-hosted Renovate
-configuration at `renovate/_configs/config.js` can pin the CLI with
-`const mclVersion = "0.7.0";`. YAML, Helmfile, Dockerfile and mise inputs
-remain with their native managers. Calculated names are not parsed.
+tags, GitHub release assets and Elastic ECK CRDs. YAML, Helm, Dockerfile
+and mise inputs remain with their native managers. Calculated names are
+not parsed. Formatting does not reorder map keys: keep the chart fields
+in the order shown above.
 
 The preset does not authorize commands. Trusted self-hosted installations can
-run `mcl update --all --project-dir k8s` once per branch for `mcl-chart`,
-`mcl-schema` and the relevant Helmfile updates. Restrict writes to
-`k8s/mcl.lock` and keep shell execution disabled.
+run `mcl update --all --project-dir k8s` once per branch for chart, schema
+and CLI updates. Use the updated checkout's CLI pin, not a second version
+in the running bot. For a project using mise with a committed lockfile,
+set `MISE_SAFE=1` and allow only this command with shell execution disabled
+and `k8s/mcl.lock` as the sole output:
+
+```sh
+mise --locked exec github:manifest-configuration-language/mcl -- mcl update --all --project-dir k8s
+```
