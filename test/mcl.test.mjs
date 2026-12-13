@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import preset from "../mcl.json" with { type: "json" };
 
 function matches(path, input) {
@@ -12,6 +14,19 @@ function matches(path, input) {
     );
   });
 }
+
+test("mcl fmt output exposes each literal dependency exactly once", () => {
+  const fixture = fileURLToPath(new URL("./fixtures/dependencies.mcl", import.meta.url));
+  const formatted = execFileSync("mcl", ["fmt", fixture], { encoding: "utf8" });
+  const deps = matches("apps/example/main.mcl", formatted);
+  assert.deepEqual(deps.map(({ datasource, depName, currentValue }) =>
+    `${datasource}:${depName}@${currentValue}`).sort(), [
+    "docker:ghcr.io/example/charts/worker@0.15.0",
+    "docker:ghcr.io/example/server@2.4.0",
+    "github-releases:example/agent@3.2.1",
+    "helm:api@1.4.1",
+  ]);
+});
 
 test("Helm triples stay within one formatted map; adjacent charts are independent", () => {
   const source = `let first =
