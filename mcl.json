@@ -1,0 +1,107 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/\\.mcl$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)  repository: \"(?<registryUrl>https://[^\\s\"@?#]+)\"\\r?\\n  chart: \"(?<depName>[A-Za-z0-9_.-]+)\"\\r?\\n  version: \"(?<currentValue>v?[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.-]+)?(?:\\+[A-Za-z0-9.-]+)?)\"",
+        "(?:^|\\n)    repository: \"(?<registryUrl>https://[^\\s\"@?#]+)\"\\r?\\n    chart: \"(?<depName>[A-Za-z0-9_.-]+)\"\\r?\\n    version: \"(?<currentValue>v?[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.-]+)?(?:\\+[A-Za-z0-9.-]+)?)\"",
+        "(?:^|\\n)      repository: \"(?<registryUrl>https://[^\\s\"@?#]+)\"\\r?\\n      chart: \"(?<depName>[A-Za-z0-9_.-]+)\"\\r?\\n      version: \"(?<currentValue>v?[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.-]+)?(?:\\+[A-Za-z0-9.-]+)?)\"",
+        "(?:^|\\n)        repository: \"(?<registryUrl>https://[^\\s\"@?#]+)\"\\r?\\n        chart: \"(?<depName>[A-Za-z0-9_.-]+)\"\\r?\\n        version: \"(?<currentValue>v?[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.-]+)?(?:\\+[A-Za-z0-9.-]+)?)\""
+      ],
+      "depTypeTemplate": "mcl-chart",
+      "datasourceTemplate": "helm"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/\\.mcl$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n) *(?:- )?(?:(?:image|modelImage|reference): |(?:export )?let [a-zA-Z0-9_]*[Ii]mage = )\"(?<depName>(?:[a-z0-9.-]+:[0-9]+/)?[a-z0-9._-]+(?:/[a-z0-9._-]+)*):(?<currentValue>[\\w][\\w.-]{0,127})(?:@(?<currentDigest>sha256:[0-9a-f]{64}))?\"",
+        "(?:^|\\n) *(?:- )?value: \"(?<depName>(?:[a-z0-9.-]+:[0-9]+/)?[a-z0-9._-]+(?:/[a-z0-9._-]+)*):(?<currentValue>[\\w][\\w.-]{0,127})@(?<currentDigest>sha256:[0-9a-f]{64})\""
+      ],
+      "datasourceTemplate": "docker",
+      "depTypeTemplate": "mcl-image"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/\\.mcl$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)# renovate: datasource=(?<datasource>docker|github-releases|github-tags|helm) depName=(?<depName>[^\\s]+)(?: packageName=(?<packageName>[^\\s]+))?(?: registryUrl=(?<registryUrl>https://[^\\s]+))?(?: extractVersion=(?<extractVersion>[^\\s]+))?\\r?\\n(?:export )?let (?:version|[A-Za-z0-9_]+Version) = \"(?<currentValue>[^\"\\s]+)\""
+      ],
+      "depTypeTemplate": "mcl-chart"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)mcl\\.toml$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)[ \\t]*source[ \\t]*=[ \\t]*\"https://raw\\.githubusercontent\\.com/(?<depName>[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/(?:refs/tags/)?v?(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+(?:-[a-zA-Z0-9.-]+)?(?:\\+[a-zA-Z0-9.-]+)?)/"
+      ],
+      "depTypeTemplate": "mcl-schema",
+      "versioningTemplate": "semver",
+      "datasourceTemplate": "github-tags",
+      "extractVersionTemplate": "^v?(?<version>.+)$"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)mcl\\.toml$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)[ \\t]*source[ \\t]*=[ \\t]*\"https://raw\\.githubusercontent\\.com/(?<packageName>[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/(?:refs/tags/)?(?<depName>[a-zA-Z0-9-]+)-(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+(?:-[a-zA-Z0-9.-]+)?(?:\\+[a-zA-Z0-9.-]+)?)/"
+      ],
+      "depTypeTemplate": "mcl-schema",
+      "versioningTemplate": "semver",
+      "datasourceTemplate": "github-tags",
+      "extractVersionTemplate": "^{{{depName}}}-(?<version>.+)$"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)mcl\\.toml$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)[ \\t]*source[ \\t]*=[ \\t]*\"https://github\\.com/(?<depName>[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/releases/download/v?(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+(?:-[a-zA-Z0-9.-]+)?(?:\\+[a-zA-Z0-9.-]+)?)/[^\"\\s]+\""
+      ],
+      "depTypeTemplate": "mcl-schema",
+      "versioningTemplate": "semver",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v?(?<version>.+)$"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)mcl\\.toml$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)[ \\t]*source[ \\t]*=[ \\t]*\"https://download\\.elastic\\.co/downloads/eck/(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+(?:-[a-zA-Z0-9.-]+)?(?:\\+[a-zA-Z0-9.-]+)?)/crds\\.yaml\""
+      ],
+      "depTypeTemplate": "mcl-schema",
+      "versioningTemplate": "semver",
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "elastic/cloud-on-k8s",
+      "extractVersionTemplate": "^v(?<version>.+)$"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)renovate/_configs/config\\.js$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)const mclVersion = \"(?<currentValue>[0-9]+\\.[0-9]+\\.[0-9]+(?:-[a-zA-Z0-9.-]+)?(?:\\+[a-zA-Z0-9.-]+)?)\";"
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "manifest-configuration-language/mcl",
+      "extractVersionTemplate": "^v(?<version>.+)$",
+      "versioningTemplate": "semver"
+    }
+  ]
+}
